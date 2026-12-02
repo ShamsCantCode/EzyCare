@@ -508,7 +508,7 @@ function renderMedicineTracker(){
       <div class="medicine-dose-list">${allToday.length ? allToday.map(({med,time,status})=>`<article class="medicine-dose ${status==='taken'?'is-taken':status==='missed'?'is-missed':''}" data-med-id="${esc(med.id)}" data-dose-time="${time}">
         <div class="medicine-dose-time">${fmtTime(time)}</div><div class="medicine-dose-info"><strong>${esc(med.name)} · ${esc(med.dosage)}</strong><small>${esc(med.meal)}</small></div>
         <div class="medicine-dose-actions"><span class="dose-status ${status}">${status==='taken'?'Taken':status==='missed'?'Overdue · not checked':status==='due'?'Due now':'Upcoming'}</span></div>
-      </article>`).join("") : '<div class="medicine-empty">No scheduled doses for today. Add a medicine or check its start date and duration.</div>'}</div>
+      </article>`).join("") : '<div class="medicine-empty">No scheduled doses for today.</div>'}</div>
     </section>
     <section class="medicine-list-card"><div class="sec-head"><h3>My medicines</h3><span class="medicine-count">${meds.length} ${meds.length===1?"medicine":"medicines"}</span></div>
       <div class="medicine-list">${sorted.length ? sorted.map(med=>`<article class="medicine-item">
