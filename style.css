@@ -1,0 +1,592 @@
+:root{
+  --primary:#83B7D9; --dark:#315D7A; --light:#DCECF7; --bg:#F0F6FA; --card:#F8FBFD;
+  --text:#263B4A; --muted:#718797; --error:#B3473F; --ok:#3E7C5A;
+  --radius:18px; --shadow:0 4px 18px rgba(49,93,122,.10);
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:16px}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+h1,h2,h3,.wordmark{font-family:'Ubuntu',sans-serif;color:var(--dark);font-weight:600}
+h2{font-size:1.7rem;margin-bottom:.25rem}
+h3{font-size:1.1rem;margin:1.5rem 0 .5rem}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+
+.screen{display:none;min-height:100vh;padding:20px;align-items:center;justify-content:center}
+.screen.active{display:flex}
+.screen:not(.boot) .panel{animation:rise .25s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.boot{flex-direction:column;text-align:center;gap:6px;background:linear-gradient(var(--light),var(--bg))}
+.wordmark{font-size:2.6rem;letter-spacing:.5px}
+.tagline{color:var(--muted)}
+.logo{margin-bottom:8px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+.panel{width:100%;max-width:440px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px}
+.panel.wide{max-width:560px}
+.muted{color:var(--muted);margin-bottom:1.25rem}
+.back{background:none;border:0;color:var(--dark);font-weight:500;padding:6px 0;margin-bottom:10px}
+
+.role-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:2px solid var(--light);border-radius:var(--radius);padding:18px;margin-top:12px;color:var(--text);transition:border-color .15s}
+.role-card:hover,.role-card:focus-visible{border-color:var(--primary)}
+.role-card strong{display:block;font-size:1.1rem;color:var(--dark)}
+.role-card small{color:var(--muted)}
+.role-icon{font-size:2rem;background:var(--light);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;flex:none}
+
+.field{margin-bottom:14px}
+label{display:block;font-weight:500;margin-bottom:5px;font-size:.95rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:14px;border:2px solid var(--light);border-radius:12px;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--error)}
+.err{display:block;color:var(--error);font-size:.85rem;min-height:0;margin-top:4px}
+.hint{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.pw{position:relative}
+.pw input{padding-right:76px}
+.eye{position:absolute;right:6px;top:6px;bottom:6px;border:0;background:var(--light);color:var(--dark);border-radius:8px;padding:0 12px;font-weight:500;font-size:.85rem}
+.grid2{display:grid;gap:0 12px}
+@media(min-width:520px){.grid2{grid-template-columns:1fr 1fr}}
+
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-weight:600;font-size:1rem;margin-top:12px;text-align:center}
+.btn.primary{background:var(--dark);color:#fff}
+.btn.primary:hover{background:#264a62}
+.btn.soft{background:var(--light);color:var(--dark)}
+.btn.small{width:auto;padding:10px 16px;margin:0;font-size:.9rem;cursor:pointer}
+.link{background:none;border:0;color:var(--dark);font-weight:600;text-decoration:underline;padding:4px 0}
+.switch{text-align:center;margin-top:18px;color:var(--muted);font-size:.95rem}
+
+.photo-row{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--light);flex:none}
+.avatar.big{width:96px;height:96px;margin-bottom:12px}
+.note{background:var(--light);color:var(--dark);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+[hidden]{display:none!important}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center;z-index:90}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== App shell & dashboard ===== */
+.screen.app.active{display:block;padding:0}
+.screen.app .panel{animation:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);box-shadow:0 2px 12px rgba(49,93,122,.10)}
+.brand{display:flex;align-items:center;gap:8px;font-family:'Ubuntu',sans-serif;font-weight:700;font-size:1.3rem;color:var(--dark)}
+.menu-btn{width:46px;height:46px;border:0;border-radius:12px;background:var(--light);color:var(--dark);font-size:1.4rem}
+.overlay{position:fixed;inset:0;background:rgba(38,59,74,.38);z-index:19}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);background:var(--card);z-index:40;display:flex;flex-direction:column;padding:18px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow);overflow-y:auto}
+.drawer.open{transform:none}
+.drawer-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--light);margin-bottom:12px}
+.drawer-top div{flex:1;min-width:0}
+.drawer-top strong{display:block;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-top small{color:var(--muted)}
+.drawer-top .avatar{width:52px;height:52px}
+.close{border:0;background:var(--light);color:var(--dark);width:40px;height:40px;border-radius:50%}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{text-align:left;border:0;background:none;padding:14px;border-radius:12px;font-weight:500;color:var(--text);font-size:1.05rem}
+.nav button.active{background:var(--light);color:var(--dark);font-weight:600}
+.signout{margin-top:auto;border:2px solid var(--light);background:#fff;color:var(--dark);padding:13px;border-radius:12px;font-weight:600}
+@media(min-width:900px){
+  .menu-btn,.overlay,.drawer-top{display:none!important}
+  .drawer{position:static;transform:none;width:auto;flex:1;flex-direction:row;align-items:center;padding:0;box-shadow:none;background:none;overflow:visible}
+  .nav{flex-direction:row;margin:0 auto}
+  .nav button{padding:10px 16px}
+  .signout{margin:0;padding:10px 18px}
+  .topbar{padding:12px 32px}
+}
+.main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.soon{text-align:center;padding:48px 20px}
+.dash{display:grid;gap:18px}
+.banner{background:var(--dark);color:#fff;border-radius:var(--radius);padding:14px 18px}
+.banner strong{color:#fff}
+.hero{display:flex;align-items:center;gap:16px}
+.hero .avatar{width:84px;height:84px}
+.hero h2{margin:0;font-size:1.5rem}
+.hero p{color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--light);color:var(--dark);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:500}
+.shortcuts{display:grid;gap:12px}
+.shortcut{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--light);background:var(--card);border-radius:var(--radius);padding:16px;color:var(--text);box-shadow:var(--shadow)}
+.shortcut:hover,.shortcut:focus-visible{border-color:var(--primary)}
+.shortcut .role-icon{width:52px;height:52px;font-size:1.6rem}
+.shortcut strong{display:block;color:var(--dark);font-size:1.05rem}
+.shortcut small{color:var(--muted)}
+.cols{display:grid;gap:18px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-head h3{margin:0}
+.sec-head .link{font-size:.9rem}
+.row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--light)}
+.row:first-of-type{border-top:0}
+.row .time{min-width:78px;font-weight:600;color:var(--dark)}
+.row .time small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.row .info{flex:1;min-width:0}
+.row .info strong{display:block}
+.row .info small{color:var(--muted)}
+.empty{color:var(--muted);padding:8px 0}
+@media(min-width:640px){.shortcuts{grid-template-columns:repeat(3,1fr)}.shortcut{flex-direction:column;text-align:center;padding:22px}}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;align-items:start}.main{padding-top:28px}}
+
+/* ===== Find a Doctor ===== */
+.doctors-page{display:grid;gap:18px}
+.doctors-intro h2{margin-bottom:4px}
+.doctors-intro p{color:var(--muted)}
+.doctor-filters{display:grid;gap:10px;background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.doctor-filters input,.doctor-filters select{min-width:0}
+.doctor-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.doctor-results-head h3{margin:0}
+.doctor-count{font-size:.88rem;color:var(--muted)}
+.doctor-list{display:grid;gap:14px}
+.doctor-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:grid;gap:12px}
+.doctor-card-top{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.doctor-identity{flex:1;min-width:0;display:grid;gap:3px}
+.doctor-identity h3{margin:0;line-height:1.3;overflow-wrap:anywhere}
+.doctor-specialty,.doctor-designation,.doctor-credentials{display:block;min-width:0;overflow-wrap:anywhere}
+.doctor-designation{font-size:.9rem;color:var(--dark);font-weight:600}
+.doctor-credentials{font-size:.86rem;color:var(--muted);line-height:1.45}
+.doctor-expand{justify-self:start;margin-left:72px}
+.doctor-avatar{width:58px;height:58px;flex:none;border-radius:16px;background:var(--light);display:grid;place-items:center;font-size:1.8rem}
+.doctor-specialty{color:var(--dark);font-weight:600;font-size:.92rem}
+.doctor-expand{border:1px solid var(--primary);background:#fff;color:var(--dark);padding:10px 14px;border-radius:12px;font-weight:600;white-space:nowrap}
+.doctor-expand:hover{background:var(--light)}
+.doctor-details{border-top:1px solid var(--light);padding-top:14px;display:grid;gap:12px}
+.chamber-box{background:#fff;border:1px solid var(--light);border-radius:14px;padding:14px;display:grid;gap:6px}
+.chamber-box h4{font-family:'Ubuntu',sans-serif;color:var(--dark);font-size:1.02rem}
+.chamber-address{color:var(--muted);font-size:.88rem}
+.chamber-meta{display:grid;gap:5px;font-size:.9rem;margin-top:4px}
+.chamber-meta strong{color:var(--dark);font-weight:600}
+.call-book{border:0;border-radius:11px;background:var(--dark);color:#fff;padding:11px 14px;font-weight:600;margin-top:8px;width:100%;cursor:not-allowed;opacity:.82}
+.call-note{font-size:.77rem;color:var(--muted);margin-top:-3px}
+.doctor-empty{background:var(--card);border-radius:var(--radius);padding:30px 18px;text-align:center;color:var(--muted);box-shadow:var(--shadow)}
+.doctor-empty strong{display:block;color:var(--dark);margin-bottom:4px}
+@media(min-width:640px){
+  .doctor-filters{grid-template-columns:2fr 1fr 1fr;align-items:center}
+  .doctor-card{padding:20px}
+  .chamber-meta{grid-template-columns:1fr 1fr}
+  .call-book{width:auto;justify-self:start;min-width:190px}
+}
+@media(max-width:430px){.doctor-card-top{flex-wrap:nowrap}.doctor-expand{margin-left:72px}.doctor-results-head{align-items:flex-start;flex-direction:column}.history-upload-card .sec-head,.medicine-form-card .sec-head{align-items:flex-start;flex-wrap:wrap}}
+
+
+/* ===== Medical History (Stage 4) ===== */
+.history-page{display:grid;gap:18px}
+.history-intro h2{margin-bottom:4px}
+.history-intro p{color:var(--muted)}
+.history-upload-card,.history-list-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.history-upload-card h3,.history-list-card h3{margin:0}
+.history-add-toggle,.medicine-add-toggle{width:auto;margin:0;padding:10px 16px;font-size:.9rem}
+.history-upload-card .sec-head,.medicine-form-card .sec-head{align-items:center;margin-bottom:14px}
+.history-upload-form[hidden],.medicine-form[hidden]{display:none!important}
+.caregiver-managing{margin-top:3px;color:var(--muted);font-size:.92rem}
+.caregiver-managing strong{color:var(--dark)}
+.history-upload-form{display:grid;gap:12px;padding-top:4px}
+.history-file-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.history-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.history-file-picker{display:inline-flex;align-items:center;justify-content:center;background:var(--light);color:var(--dark);border:1px solid var(--primary);border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;margin:0}
+.history-file-picker:hover{background:#cfe4f2}
+.history-file-name{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.history-upload-form .field{margin:0}
+.history-upload-form .btn{margin-top:2px}
+.history-session-note{background:var(--light);color:var(--dark);padding:11px 14px;border-radius:12px;font-size:.86rem}
+.history-records{display:grid;gap:10px}
+.history-record{display:flex;align-items:center;gap:12px;padding:13px;background:#fff;border:1px solid var(--light);border-radius:13px;min-width:0}
+.history-file-icon{width:44px;height:44px;flex:none;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:1.35rem}
+.history-record-info{flex:1;min-width:0}
+.history-record-info strong{display:block;color:var(--dark);overflow-wrap:anywhere}
+.history-record-info small{display:block;color:var(--muted);font-size:.82rem}
+.history-record-actions{display:flex;gap:7px;flex:none}
+.history-record-actions a,.history-record-actions button{border:1px solid var(--light);background:#fff;color:var(--dark);border-radius:9px;padding:8px 10px;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none}
+.history-record-actions button{color:var(--error)}
+.history-empty{padding:22px 10px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--primary);border-radius:13px}
+@media(max-width:520px){.history-record{align-items:flex-start;flex-wrap:wrap}.history-record-actions{width:100%;padding-left:56px}.history-upload-card,.history-list-card{padding:16px}}
+
+/* ===== Medicine Tracker (Stage 5) ===== */
+.medicine-page{display:grid;gap:18px}
+.medicine-intro h2{margin-bottom:4px}
+.medicine-intro p{color:var(--muted)}
+.medicine-form-card,.medicine-today-card,.medicine-list-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.medicine-form-card h3,.medicine-today-card h3,.medicine-list-card h3{margin:0}
+.medicine-form{display:grid;gap:12px;padding-top:4px}
+.medicine-form .field{margin:0}
+.medicine-grid{display:grid;grid-template-columns:1fr;gap:0 12px}
+.medicine-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.medicine-time-grid .field{margin:0}
+.medicine-hint,.medicine-subtitle{font-size:.82rem;color:var(--muted)}
+.medicine-count{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.medicine-dose-list,.medicine-list{display:grid;gap:10px}
+.medicine-dose{display:flex;align-items:center;gap:12px;padding:13px;background:#fff;border:1px solid var(--light);border-radius:13px;min-width:0;flex-wrap:wrap;transition:background .15s,border-color .15s}
+.medicine-dose-time{min-width:78px;color:var(--dark);font-weight:700}
+.medicine-dose-info{flex:1;min-width:120px}
+.medicine-dose-info strong,.medicine-item-info strong{display:block;color:var(--dark)}
+.medicine-dose-info small,.medicine-item-info span,.medicine-item-info small{display:block;color:var(--muted);font-size:.82rem}
+.medicine-dose-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dose-status{font-size:.8rem;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.dose-status.taken{background:#e4f2e9;color:#326b4b}
+.dose-status.missed{background:#f8eeed;color:#945b56}
+.dose-status.due{background:#fff2d8;color:#8a6417}
+.dose-status.upcoming{background:var(--light);color:var(--dark)}
+.medicine-dose.is-taken{border-color:#c4e2cf;background:#f1f8f3}
+.medicine-dose.is-missed{border:1px solid #e7c4c1;background:#fff8f7}
+.home-dose-list{display:grid;gap:9px}
+.home-dose-row{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--light);border-radius:12px;background:#fff;cursor:pointer}
+.home-dose-row.is-due{border-color:#e6c77f;background:#fffaf0}
+.home-dose-row.is-missed{border-color:#e7c4c1;background:#fff8f7}
+.home-dose-row.is-missed .home-dose-time small{color:#9a625d}
+.home-dose-time{min-width:78px;color:var(--dark);font-weight:700}
+.home-dose-time small{display:block;color:var(--muted);font-size:.76rem;font-weight:500}
+.home-dose-info{flex:1;min-width:0}
+.home-dose-info strong{display:block;color:var(--dark)}
+.home-dose-info small{display:block;color:var(--muted);font-size:.82rem}
+.dose-check{appearance:none;-webkit-appearance:none;width:28px;height:28px;flex:none;margin:0;border:2px solid var(--primary);border-radius:8px;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.dose-check:checked{background:var(--dark);border-color:var(--dark)}
+.dose-check:checked:after{content:"✓";color:#fff;font-size:19px;font-weight:700;line-height:1}
+.home-dose-note{margin-top:10px;color:var(--muted);font-size:.78rem}
+.medicine-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#fff;border:1px solid var(--light);border-radius:13px}
+.medicine-item-main{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.medicine-pill{width:44px;height:44px;flex:none;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:1.3rem}
+.medicine-item-info{min-width:0}.medicine-item-info small{overflow-wrap:anywhere}
+.medicine-item-actions{display:flex;gap:7px;flex:none}
+.medicine-item-actions button{border:1px solid var(--light);background:#fff;color:var(--dark);border-radius:9px;padding:8px 11px;font:inherit;font-size:.82rem;font-weight:600}
+.medicine-item-actions button.delete{color:var(--error)}
+.medicine-empty{padding:22px 10px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--primary);border-radius:13px}
+.medicine-session-note{background:var(--light);color:var(--dark);padding:11px 14px;border-radius:12px;font-size:.84rem}
+@media(min-width:640px){.medicine-grid{grid-template-columns:1fr 1fr}.medicine-time-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.medicine-form-card,.medicine-today-card,.medicine-list-card{padding:16px}.medicine-item{align-items:flex-start;flex-direction:column}.medicine-item-actions{padding-left:56px}.medicine-dose-actions{width:100%;padding-left:90px}.home-dose-row{align-items:flex-start}.home-dose-time{min-width:68px}.dose-check{width:30px;height:30px}}
+
+/* ===== EzyCare visual refresh: ink, navy, royal blue and lime ===== */
+:root{
+  --primary:#2f5bff;
+  --dark:#0b1a5c;
+  --light:#e7ebff;
+  --bg:#f5f6f7;
+  --card:#ffffff;
+  --text:#0b0f14;
+  --muted:#606a78;
+  --error:#b43d45;
+  --ok:#28734d;
+  --accent:#d4f53c;
+  --radius:18px;
+  --shadow:0 8px 28px rgba(11,26,92,.08);
+}
+body{font-family:'Poppins',system-ui,sans-serif;font-weight:500;background:var(--bg);color:var(--text)}
+h1,h2,h3,h4,.wordmark,.brand{font-family:'Ubuntu',sans-serif;font-weight:700;color:var(--dark)}
+h2{letter-spacing:-.025em}
+p,small,label,input,select,textarea,button{font-family:'Poppins',system-ui,sans-serif}
+button,.btn{font-weight:600}
+.muted,.hint,.doctor-count,.medicine-subtitle,.history-intro p,.medicine-intro p,.doctors-intro p{font-weight:400}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.primary{background:var(--primary);color:#fff;box-shadow:0 5px 14px rgba(47,91,255,.18)}
+.btn.primary:hover{background:var(--dark)}
+.btn.soft,.menu-btn,.eye{background:#edf0ff;color:var(--dark)}
+.link{color:var(--primary)}
+.banner{background:var(--dark);border-left:5px solid var(--accent)}
+.chip{background:#edf0ff;color:var(--dark)}
+.shortcut{border:1px solid #dfe4f4}
+.shortcut:hover,.shortcut:focus-visible{border-color:var(--primary);box-shadow:0 8px 22px rgba(47,91,255,.12)}
+.role-icon,.doctor-avatar,.medicine-pill,.history-file-icon{background:#edf0ff}
+.nav button.active{background:var(--dark);color:#fff}
+.nav button:hover{background:#edf0ff;color:var(--dark)}
+.signout{border-color:#dfe4f4;color:var(--dark)}
+.dose-check{border-color:var(--primary)}
+.dose-check:checked{background:var(--primary);border-color:var(--primary)}
+.home-dose-row.is-missed,.medicine-dose.is-missed{border-color:#ead9a1;background:#fffdf3}
+.home-dose-row.is-missed .home-dose-time small,.dose-status.missed{color:#766000}
+.dose-status.missed{background:#f8f2d8}
+.history-file-picker{background:#edf0ff;color:var(--dark);border-color:#cbd4ff}
+.history-file-picker:hover{background:#dfe5ff}
+.doctor-expand{border-color:#cbd4ff;color:var(--dark)}
+.doctor-expand:hover{background:#edf0ff}
+.call-book{background:var(--dark)}
+
+/* Navigation is right-aligned; the mobile drawer slides in from the right. */
+.topbar{gap:16px}
+.brand{order:1;color:var(--dark)}
+.drawer{order:2;left:auto;right:0;transform:translateX(105%);border-radius:18px 0 0 18px}
+.drawer.open{transform:translateX(0)}
+.menu-btn{order:3;margin-left:auto;background:var(--dark);color:#fff}
+@media(min-width:900px){
+  .drawer{right:auto;left:auto;transform:none;border-radius:0}
+  .nav{margin:0 0 0 auto;justify-content:flex-end}
+  .topbar{justify-content:space-between}
+  .brand{margin-right:auto}
+}
+
+/* Profile settings */
+.profile-page{display:grid;gap:18px;max-width:760px;margin:0 auto}
+.profile-intro h2{margin-bottom:4px}
+.profile-intro p,.profile-security-note{color:var(--muted);font-weight:400}
+.profile-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.profile-card h3{margin:0 0 14px}
+.profile-card .photo-row{margin-bottom:18px}
+.profile-card .field{margin-bottom:12px}
+.profile-security-note{margin-bottom:16px;font-size:.9rem}
+
+/* Medical history as a connected timeline tree. */
+.history-records.timeline{display:grid;gap:0;padding:4px 0 4px 13px}
+.timeline-item{position:relative;margin-left:13px;border:0;border-radius:0;border-left:2px solid #cbd4ff;padding:14px 12px 14px 25px;background:transparent}
+.timeline-item::before{content:"";position:absolute;left:-9px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--dark);box-shadow:0 0 0 4px #fff}
+.timeline-item::after{content:"";position:absolute;left:0;top:29px;width:16px;height:2px;background:#cbd4ff}
+.timeline-item:last-child{border-left-color:transparent}
+.timeline-item .history-file-icon{position:relative;z-index:1}
+.timeline-item .history-record-info strong{color:var(--dark)}
+
+/* Keep add actions below their prompts on narrow screens. */
+@media(max-width:520px){
+  .history-upload-card .sec-head{align-items:flex-start;flex-direction:column;gap:10px}
+  .history-add-toggle{align-self:stretch;width:100%}
+  .medicine-form-card .sec-head{align-items:center}
+  .medicine-add-toggle{width:auto}
+  .profile-card{padding:17px}
+  .timeline-item{padding-right:0}
+}
+
+/* Lime accent pass: deliberate highlights, not large blocks of neon. */
+.btn.primary,
+.history-add-toggle,
+.medicine-add-toggle{
+  background:var(--accent);
+  color:var(--dark);
+  border:1px solid rgba(11,26,92,.10);
+  box-shadow:0 5px 14px rgba(11,26,92,.10);
+}
+.btn.primary:hover,
+.history-add-toggle:hover,
+.medicine-add-toggle:hover{
+  background:#c7e92d;
+  color:var(--dark);
+}
+.brand{position:relative}
+.brand::after{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);
+  display:inline-block;margin:0 0 0 1px;box-shadow:0 0 0 3px rgba(212,245,60,.22)
+}
+.nav button.active{box-shadow:inset 3px 0 0 var(--accent)}
+.chip,.medicine-count{
+  background:#f0f8c9;color:var(--dark);border:1px solid rgba(11,26,92,.07)
+}
+.role-icon,.doctor-avatar,.medicine-pill{background:#f0f8c9}
+.dose-check:checked{background:var(--accent);border-color:var(--dark)}
+.dose-check:checked::after{color:var(--dark)}
+.doctor-specialty{display:inline-block;width:fit-content;background:#f0f8c9;padding:3px 9px;border-radius:7px}
+.sec-head h3,.profile-card h3{position:relative}
+.sec-head h3::before,.profile-card h3::before{
+  content:"";display:inline-block;width:7px;height:19px;border-radius:5px;
+  background:var(--accent);margin:0 9px -3px 0
+}
+.history-timeline .timeline-item::before,.timeline-item::before{background:var(--accent)}
+.profile-card .avatar,.photo-row .avatar{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Refined accent use: lime is reserved for one intentional callout, not decoration. */
+.btn.primary,.history-add-toggle,.medicine-add-toggle{background:var(--primary);color:#fff;border:0;box-shadow:0 5px 14px rgba(47,91,255,.16)}
+.btn.primary:hover,.history-add-toggle:hover,.medicine-add-toggle:hover{background:var(--dark);color:#fff}
+.banner{background:var(--accent);color:var(--text);border:0;border-radius:14px}
+.banner strong{color:var(--dark)}
+.brand::after{display:none}
+.nav button.active{box-shadow:none}
+.chip,.medicine-count{background:#edf0ff;color:var(--dark);border:1px solid #dfe4f4}
+.role-icon,.doctor-avatar,.medicine-pill{background:#edf0ff}
+.dose-check:checked{background:var(--ok);border-color:var(--ok)}
+.dose-check:checked::after{color:#fff}
+.doctor-specialty{display:block;width:auto;background:transparent;padding:0;border-radius:0;color:var(--muted)}
+.sec-head h3::before,.profile-card h3::before{display:none}
+.profile-card .avatar,.photo-row .avatar{outline:0}
+.home-dose-row.is-pending-taken{background:#eff8f1;border-color:#9ac8a7}
+.home-dose-row.is-pending-taken .home-dose-time small{color:var(--ok);font-weight:600}
+.dose-undo-note{color:var(--ok)!important;font-weight:600}
+
+/* ===== EzyCare UI refinement: quieter navigation and clearer colour hierarchy ===== */
+:root{--dark:#0b0f14;--text:#0b0f14;--muted:#606a78;--primary:#2f5bff;--accent:#d4f53c;--bg:#f5f6f7;--light:#e9edf3;--card:#fff;--shadow:0 7px 24px rgba(11,15,20,.07)}
+body{color:var(--text);font-family:'Poppins',sans-serif}
+h1,h2,h3,h4,.wordmark,.brand,.chamber-box h4{font-family:'Ubuntu',sans-serif;color:var(--text);font-weight:700}
+strong{color:inherit}
+/* Instagram-like compact bottom navigation on phones; horizontal navigation on desktop. */
+.topbar{background:#eef0f3;box-shadow:0 2px 12px rgba(11,15,20,.06)}
+.brand{color:var(--text)}
+.menu-btn,.overlay,.drawer-top{display:none!important}
+.drawer{position:fixed;top:auto;left:0;right:0;bottom:0;width:100%;height:68px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));z-index:45;transform:none;border-radius:16px 16px 0 0;background:#eef0f3;box-shadow:0 -4px 18px rgba(11,15,20,.10);overflow:visible;display:flex;flex-direction:row;align-items:center}
+.nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center}
+.nav button{min-width:0;text-align:center;padding:9px 2px;border-radius:10px;font-size:clamp(.62rem,2.4vw,.78rem);line-height:1.2;color:#59616d;background:transparent;white-space:normal;font-weight:500}
+.nav button.active{background:#dce1e8;color:#0b0f14;font-weight:700;box-shadow:none}
+.signout{display:none}
+.main{padding-bottom:105px}
+@media(min-width:900px){
+  .drawer{position:static;top:auto;left:auto;right:auto;bottom:auto;width:auto;height:auto;padding:0;transform:none;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:flex;flex:1;flex-direction:row;align-items:center}
+  .nav{display:flex;width:auto;flex-direction:row;margin:0 0 0 auto;gap:4px}
+  .nav button{padding:10px 12px;font-size:.88rem;white-space:nowrap}
+  .nav button.active{background:#dce1e8;color:var(--text)}
+  .signout{display:block;margin:0 0 0 12px;padding:9px 15px;border:1px solid #d6dbe2;background:transparent;color:var(--text)}
+  .main{padding-bottom:48px}
+}
+/* Dashboard */
+.home-medicine-card{background:var(--accent);color:var(--text);border:0;box-shadow:none}
+.home-medicine-card h3,.home-medicine-card p,.home-medicine-card strong,.home-medicine-card .home-dose-time,.home-medicine-card .home-dose-info strong{color:var(--text)}
+.home-medicine-card .medicine-subtitle,.home-medicine-card .home-dose-time small,.home-medicine-card .home-dose-info small{color:#343c24}
+.home-medicine-card .home-dose-row{background:rgba(255,255,255,.78);border:1px solid rgba(11,15,20,.10)}
+.home-medicine-card .home-dose-row.is-pending-taken{background:#e9f5e9;border-color:#28734d}
+.home-medicine-card .dose-check{border-color:var(--text)}
+.home-medicine-card .dose-check:checked{background:var(--ok);border-color:var(--ok)}
+.home-medicine-card .link{color:var(--text)}
+.caregiver-name{font-weight:700;color:var(--text)}
+.shortcuts .shortcut{background:var(--primary);border:1px solid var(--primary);color:#fff;box-shadow:0 6px 16px rgba(47,91,255,.14)}
+.shortcuts .shortcut strong,.shortcuts .shortcut small{color:#fff}
+.shortcuts .role-icon{background:rgba(255,255,255,.17);color:#fff}
+.shortcuts .shortcut:hover,.shortcuts .shortcut:focus-visible{background:#244ce0;border-color:#244ce0}
+/* Find a doctor */
+.doctors-intro{margin-bottom:12px}
+.doctor-card{background:var(--primary);color:#fff;border:1px solid var(--primary);box-shadow:0 7px 20px rgba(47,91,255,.13)}
+.doctor-card h3,.doctor-card .doctor-designation,.doctor-card .doctor-credentials,.doctor-card .doctor-specialty{color:#fff}
+.doctor-card .doctor-avatar{background:rgba(255,255,255,.17);color:#fff}
+.doctor-card .doctor-expand{background:#fff;color:var(--text);border-color:#fff}
+.doctor-card .doctor-details{background:var(--bg);color:var(--text);border:0;border-radius:14px;padding:14px;margin-top:4px}
+.doctor-details>h4{color:var(--text)}
+.doctor-card .chamber-box{background:var(--bg);border:1px solid #e0e3e8;color:var(--text)}
+.doctor-card .chamber-box h4,.doctor-card .chamber-meta strong{color:var(--text)}
+.doctor-card .chamber-address,.doctor-card .chamber-meta span{color:#414b56}
+.visiting-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0 5px;width:100%}
+.visiting-day{display:flex;align-items:center;justify-content:center;min-width:0;padding:7px 1px;border-radius:7px;background:#e5e8ed;color:#535d69;font-size:clamp(.58rem,2.1vw,.76rem);font-weight:600;white-space:nowrap}
+.visiting-day.available{background:var(--accent);color:var(--text)}
+.chamber-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.chamber-meta>div{display:grid;gap:2px}
+.chamber-meta .visiting-hours{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid #dfe3e8}
+.chamber-meta strong{font-size:.82rem}
+.chamber-meta span{font-size:.9rem}
+.doctor-card .call-book{background:var(--primary);color:#fff;cursor:not-allowed}
+/* Medical history */
+.section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.section-heading-row h2{margin:0 0 3px}
+.section-heading-row p{color:var(--muted);font-size:.9rem}
+.history-upload-card{padding:22px}
+.history-upload-card .section-heading-row{margin-bottom:0}
+.history-upload-form{margin-top:18px}
+.history-list-card{background:transparent;box-shadow:none;padding:0}
+.history-records{display:grid;gap:11px}
+.history-record{background:var(--primary);border:1px solid var(--primary);color:#fff;border-radius:14px;padding:14px}
+.history-record-info strong,.history-record-info small{color:#fff}
+.history-file-icon{background:rgba(255,255,255,.17);color:#fff}
+.history-record-actions a{background:#fff;color:var(--text);border-color:#fff}
+.history-record-actions .icon-delete{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+.history-empty{background:#fff;border:1px dashed #cbd1da;color:var(--muted)}
+/* Shared compact bin icon action */
+.icon-delete{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:8px!important;border-radius:9px;flex:none}
+.icon-delete svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Medicine tracker heading shares the white form card. */
+.medicine-heading-row{margin-bottom:16px}
+.medicine-heading-row h2{margin:0 0 3px}
+.medicine-heading-row p{color:var(--muted);font-size:.9rem}
+.medicine-heading-action{flex:none}
+.medicine-item-actions .icon-delete{color:var(--error)}
+/* Profile view and edit mode */
+.profile-page{max-width:760px;margin:0 auto}
+.profile-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.profile-page-head h2{margin:0 0 3px}
+.profile-page-head p{color:var(--muted);font-size:.9rem}
+.profile-edit-toggle{width:auto;margin:0;padding:9px 20px}
+.profile-subheading{font-family:'Ubuntu',sans-serif;font-weight:700;color:var(--text);padding:13px 0 6px;border-bottom:1px solid #e7e9ed;margin:8px 0}
+.profile-info-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #edf0f3}
+.profile-info-row span{color:var(--muted);font-size:.9rem}
+.profile-info-row strong{text-align:right;overflow-wrap:anywhere;max-width:62%;font-weight:600;color:var(--text)}
+.profile-view-photo{margin:8px 0 16px}
+.profile-card h3{color:var(--text)}
+@media(max-width:520px){
+  .section-heading-row{align-items:flex-start;gap:10px}
+  .history-upload-card{padding:17px}
+  .history-upload-card .section-heading-row{flex-direction:column}
+  .history-add-toggle{width:100%}
+  .history-record{align-items:center;flex-wrap:nowrap}
+  .history-record-actions{width:auto;padding:0;gap:6px}
+  .history-record-actions a{padding:8px 9px}
+  .medicine-heading-row{align-items:flex-start}
+  .medicine-heading-action .medicine-add-toggle{white-space:nowrap;padding:10px 12px}
+  .profile-info-row{align-items:flex-start}
+  .profile-info-row strong{max-width:58%}
+  .doctor-card{padding:15px}
+  .doctor-details{padding:10px!important}
+  .chamber-box{padding:11px}
+  .visiting-day{font-size:clamp(.54rem,2vw,.68rem);padding:6px 0}
+}
+.banner{background:#eef0f3;color:var(--text);border:0}
+.banner strong,.hero .caregiver-name{color:var(--text);font-weight:700}
+.profile-signout{max-width:180px;margin:4px auto 0}
+
+/* Depth and interaction polish */
+.topbar{box-shadow:0 4px 16px rgba(11,15,20,.13);position:sticky;z-index:50}
+.drawer{box-shadow:0 -5px 20px rgba(11,15,20,.16)}
+.nav button.active{background:var(--primary)!important;color:#fff!important;border-radius:999px;box-shadow:0 3px 10px rgba(47,91,255,.22)!important}
+@media(min-width:900px){.nav button.active{border-radius:12px;padding-left:16px;padding-right:16px}}
+.shortcuts .shortcut,.home-medicine-card,.dash>.card.hero{box-shadow:0 7px 22px rgba(11,15,20,.14)}
+.doctor-card{box-shadow:0 7px 22px rgba(11,15,20,.16)!important}
+/* Royal-blue inner outlines keep controls and nested panels visually defined. */
+.medicine-form-card input,.medicine-form-card select,.medicine-form-card textarea,
+.history-upload-card input,.history-upload-card select,.history-upload-card textarea,
+.profile-card input,.profile-card select,.profile-card textarea,
+.panel input,.panel select,.panel textarea{border-color:rgba(47,91,255,.42)}
+.medicine-form-card input:focus,.medicine-form-card select:focus,.medicine-form-card textarea:focus,
+.history-upload-card input:focus,.history-upload-card select:focus,.history-upload-card textarea:focus,
+.profile-card input:focus,.profile-card select:focus,.profile-card textarea:focus,
+.panel input:focus,.panel select:focus,.panel textarea:focus{outline:2px solid rgba(47,91,255,.16);border-color:var(--primary)}
+.medicine-heading-row{display:block;margin-bottom:10px}
+.medicine-heading-action{display:flex;justify-content:flex-start;margin:0 0 16px}
+.medicine-heading-action .medicine-add-toggle{width:auto;min-width:150px}
+.password-checklist{list-style:none;padding:0;margin:10px 0 2px;display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.password-checklist li{display:flex;align-items:center;gap:8px;transition:color .15s ease}
+.password-checklist .rule-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #aeb6c2;border-radius:50%;font-size:.72rem;font-weight:700;color:#77808d;flex:none}
+.password-checklist li.valid{color:#21834e;font-weight:600}
+.password-checklist li.valid .rule-mark{background:#e7f6ec;border-color:#21834e;color:#21834e}
+@media(max-width:520px){.medicine-heading-action .medicine-add-toggle{width:auto;min-width:150px}.medicine-heading-action{margin-bottom:14px}}
+
+
+/* Consistent local SVG icon system */
+.ui-icon{width:1.2em;height:1.2em;display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.role-icon .ui-icon,.medicine-pill .ui-icon,.doctor-avatar .ui-icon{width:25px;height:25px}
+.nav button{display:flex;align-items:center;justify-content:center;gap:7px}
+.nav button .ui-icon{width:19px;height:19px}
+.btn .ui-icon,.history-file-picker .ui-icon,.link .ui-icon,.medicine-item-actions button .ui-icon{vertical-align:-3px;margin-right:5px}
+.history-file-icon .ui-icon{width:22px;height:22px}
+.icon-delete .ui-icon{width:18px;height:18px;margin:0}
+@media(max-width:899px){
+  .nav button{flex-direction:column;gap:3px;padding:7px 2px}
+  .nav button .ui-icon{width:21px;height:21px}
+}
+@media(min-width:900px){.nav button{flex-direction:row}}
+
+.role-icon .ui-icon{width:25px;height:25px}
+.back .ui-icon,.signout .ui-icon{vertical-align:-3px;margin-right:5px}
+
+.call-book .ui-icon{vertical-align:-3px;margin-right:5px}
+
+/* Final icon and navigation refinements */
+.history-add-toggle,
+.medicine-add-toggle,
+.history-add-toggle:visited,
+.medicine-add-toggle:visited,
+.history-add-toggle:not(:disabled),
+.medicine-add-toggle:not(:disabled){
+  background:var(--primary)!important;
+  color:#fff!important;
+  border:0!important;
+}
+.history-add-toggle:hover,
+.medicine-add-toggle:hover,
+.history-add-toggle:focus-visible,
+.medicine-add-toggle:focus-visible{background:#2449df!important;color:#fff!important}
+.medicine-pill .ui-icon{width:18px;height:18px}
+@media(min-width:900px){
+  .topbar{box-shadow:none!important}
+  .drawer{box-shadow:none!important}
+}
+@media(max-width:899px){
+  .nav button span{display:none!important}
+  .nav button{min-height:46px;padding:10px 2px!important}
+  .nav button .ui-icon{width:23px;height:23px}
+}
+
+/* Profile controls: compact edit action on phones and password visibility toggles. */
+@media(max-width:520px){
+  .profile-edit-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;padding:0;border-radius:11px}
+  .profile-edit-toggle .ui-icon{margin:0}
+  .profile-edit-toggle span{display:none}
+}
+#profile-password-form .pw{position:relative}
+#profile-password-form .pw input{padding-right:78px}
+#profile-password-form .eye{z-index:1}
+/* Compact, balanced capsule glyph within medicine badges. */
+.medicine-pill .ui-icon{width:17px;height:17px;max-width:17px;max-height:17px;stroke-width:1.65}

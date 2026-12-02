@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EzyCare — Your health, organised</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Boot -->
+<section class="screen boot active" id="boot">
+  <div class="logo" aria-hidden="true">
+   <img src="ezycare_logo.svg" alt="" width="84" height="84">
+  </div>
+  <h1 class="wordmark"><img src="ezycare_wordmark.svg" alt="EzyCare" height="40"></h1>
+  <p class="tagline"></p>
+</section>
+
+<!-- Account type -->
+<section class="screen" id="role">
+  <div class="panel">
+    <h2>Welcome to EzyCare</h2>
+    <p class="muted">Who is using the app today?</p>
+    <button class="role-card" data-role="patient">
+      <span class="role-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="5"/></svg></span>
+      <span><strong>Patient</strong><small>I manage my own health</small></span>
+    </button>
+    <button class="role-card" data-role="caregiver">
+      <span class="role-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 7a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM20 8v6m-3-3h6"/></svg></span>
+      <span><strong>Caregiver</strong><small>I look after someone else's health</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- Sign in -->
+<section class="screen" id="signin">
+  <div class="panel">
+    <button class="back" data-go="role"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Back</button>
+    <h2>Sign in</h2>
+    <p class="muted" id="signin-role"></p>
+    <form id="signin-form" novalidate>
+      <div class="field"><label for="si-phone">Phone number</label>
+        <input id="si-phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel"><span class="err"></span></div>
+      <div class="field"><label for="si-pass">Password</label>
+        <div class="pw"><input id="si-pass" type="password"  placeholder="Enter password" autocomplete="current-password">
+        <button type="button" class="eye" data-eye="si-pass">Show</button></div><span class="err"></span></div>
+      <button type="button" class="link" id="go-forgot">Forgot password?</button>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <p class="switch">New to EzyCare? <button class="link" id="go-signup">Create an account</button></p>
+  </div>
+</section>
+
+<!-- Sign up -->
+<section class="screen" id="signup">
+  <div class="panel wide">
+    <button class="back" data-go="signin"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Back</button>
+    <h2>Create account</h2>
+    <p class="muted" id="signup-role"></p>
+    <form id="signup-form" novalidate>
+      <div class="photo-row">
+        <img id="photo-prev" class="avatar" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23DCECF7'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%2383B7D9'/%3E%3Cpath d='M10 60c2-14 12-20 22-20s20 6 22 20z' fill='%2383B7D9'/%3E%3C/svg%3E">
+        <label class="btn soft small" for="su-photo">Add photo (optional)</label>
+        <input id="su-photo" type="file" accept="image/*" hidden>
+      </div>
+
+      <h3 id="own-title">Your details</h3>
+      <div class="field"><label for="su-name">Full name</label><input id="su-name" type="text" autocomplete="name"><span class="err"></span></div>
+      <div class="field"><label for="su-phone">Phone number</label><input id="su-phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"><span class="err"></span></div>
+
+      <div data-cg>
+        <h3>Patient's details</h3>
+        <div class="field"><label for="su-pname">Patient's full name</label><input id="su-pname" type="text"><span class="err"></span></div>
+        <div class="field"><label for="su-rel">Your relationship with the patient</label>
+          <select id="su-rel"><option value="">Select…</option><option>Son / Daughter</option><option>Spouse</option><option>Parent</option><option>Sibling</option><option>Relative</option><option>Friend</option><option>Professional caregiver</option></select><span class="err"></span></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label for="su-dob">Date of birth</label><input id="su-dob" type="date"><span class="err"></span></div>
+        <div class="field"><label for="su-gender">Gender</label>
+          <select id="su-gender"><option value="">Select…</option><option>Male</option><option>Female</option><option>Other</option></select><span class="err"></span></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="su-blood">Blood group</label>
+          <select id="su-blood"><option value="">Select…</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><span class="err"></span></div>
+        <div class="field"><label for="su-district">District</label><input id="su-district" list="districts" placeholder="Start typing…" autocomplete="off"><span class="err"></span></div>
+      </div>
+      <datalist id="districts"></datalist>
+      <div class="field"><label for="su-address">Address</label><textarea id="su-address" rows="2"></textarea><span class="err"></span></div>
+
+      <h3>Password</h3>
+      <div class="field"><label for="su-pass">Password</label>
+        <div class="pw"><input id="su-pass" type="password"  autocomplete="new-password"><button type="button" class="eye" data-eye="su-pass">Show</button></div>
+        <ul class="password-checklist" id="password-checklist" aria-live="polite">
+          <li data-password-rule="length"><span class="rule-mark">○</span> At least 8 characters</li>
+          <li data-password-rule="upper"><span class="rule-mark">○</span> At least one capital letter</li>
+          <li data-password-rule="lower"><span class="rule-mark">○</span> At least one small letter</li>
+          <li data-password-rule="number"><span class="rule-mark">○</span> At least one number</li>
+        </ul><span class="err"></span></div>
+      <div class="field"><label for="su-pass2">Confirm password</label>
+        <div class="pw"><input id="su-pass2" type="password"  autocomplete="new-password"><button type="button" class="eye" data-eye="su-pass2">Show</button></div><span class="err"></span></div>
+      <button class="btn primary" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+
+<!-- Forgot password (simulated) -->
+<section class="screen" id="forgot">
+  <div class="panel">
+    <button class="back" data-go="signin"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg> Back</button>
+    <h2>Reset password</h2>
+    <form id="fp1" class="fp-step" novalidate>
+      <p class="muted">Enter your phone number and we'll send a code.</p>
+      <div class="field"><label for="fp-phone">Phone number</label><input id="fp-phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"><span class="err"></span></div>
+      <button class="btn primary" type="submit">Send code</button>
+    </form>
+    <form id="fp2" class="fp-step" hidden novalidate>
+      <p class="muted">Enter the 6-digit verification code.</p>
+      <div class="field"><label for="fp-otp">Verification code</label><input id="fp-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456"><span class="err"></span></div>
+      <button class="btn primary" type="submit">Verify code</button>
+    </form>
+    <form id="fp3" class="fp-step" hidden novalidate>
+      <p class="muted">Choose a new password.</p>
+      <div class="field"><label for="fp-new">New password</label>
+        <div class="pw"><input id="fp-new" type="password" ><button type="button" class="eye" data-eye="fp-new">Show</button></div>
+        <small class="hint">Use at least 8 characters, including a capital letter, a small letter and a number.</small><span class="err"></span></div>
+      <div class="field"><label for="fp-new2">Confirm new password</label>
+        <div class="pw"><input id="fp-new2" type="password" ><button type="button" class="eye" data-eye="fp-new2">Show</button></div><span class="err"></span></div>
+      <button class="btn primary" type="submit">Save password</button>
+    </form>
+  </div>
+</section>
+
+<!-- App shell: header, navigation drawer and views -->
+<section class="screen app" id="home">
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="brand">
+       <img src="ezycare_logo.svg" alt="" width="32" height="32">
+      <img src="ezycare_wordmark.svg" alt="EzyCare" height="24">
+    </div>
+    <div class="drawer" id="drawer">
+      <div class="drawer-top">
+        <img id="dr-avatar" class="avatar" alt="">
+        <div><strong id="dr-name"></strong><small id="dr-role"></small></div>
+        <button class="close" id="close-menu" aria-label="Close menu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="nav" id="nav">
+        <button data-view="home" class="active"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+        <button data-view="doctors"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 15v2a3 3 0 0 0 6 0v-1"/><circle cx="20" cy="14" r="2"/></svg><span>Find a Doctor</span></button>
+        <button data-view="history"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg><span>Medical History</span></button>
+        <button data-view="medicines"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a6.36 6.36 0 0 0-9-9l-10 10a6.36 6.36 0 0 0 9 9ZM8.5 8.5l7 7"/></svg><span>Medicine Tracker</span></button>
+        <button data-view="profile"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="5"/></svg><span>Profile</span></button>
+      </nav>
+      <button class="signout" id="signout"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg> Sign out</button>
+    </div>
+  </header>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <main class="main">
+    <div class="view active" id="view-home"></div>
+    <div class="view" id="view-doctors"></div>
+    <div class="view" id="view-history"></div>
+    <div class="view" id="view-medicines"></div>
+    <div class="view" id="view-profile"></div>
+  </main>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
